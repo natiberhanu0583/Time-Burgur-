@@ -33,6 +33,15 @@ async function getUserOrNull() {
 // ------------------------------------------------------------------
 export async function getMenuItems(userRole?: string): Promise<MenuItem[]> {
   const rows = await prisma.menuItem.findMany({
+    select: {
+      id: true,
+      name: true,
+      description: true,
+      price: true,
+      category: true,
+      isAvailable: true,
+      imageId: true,
+    },
     orderBy: { id: 'asc' },
   });
 
@@ -85,9 +94,26 @@ export async function getUsers() {
 // ------------------------------------------------------------------
 export async function getOrders() {
   return prisma.order.findMany({
-    include: {
+    select: {
+      id: true,
+      customerName: true,
+      tableNumber: true,
+      status: true,
+      paymentStatus: true,
+      total: true,
+      timestamp: true,
+      notes: true,
       items: {
-        include: { menuItem: true },
+        select: {
+          id: true,
+          quantity: true,
+          menuItem: {
+            select: {
+              name: true,
+              price: true,
+            }
+          }
+        },
         orderBy: { id: 'asc' },
       },
     },
@@ -105,13 +131,7 @@ export async function createOrder(data: {
   total: number;
   notes?: string;
 }) {
-  const user = await getUserOrNull();
-
-  // Block Chef from placing orders
-  if (user && user.role.toLowerCase() === 'chef') {
-    throw new Error('Chefs cannot place orders');
-  }
-
+  // Lightweight creation without waiting for session or doing heavy includes
   return prisma.order.create({
     data: {
       customerName: data.customerName,
@@ -127,7 +147,8 @@ export async function createOrder(data: {
         })),
       },
     },
-    include: { items: { include: { menuItem: true } } },
+    // select only the id to keep the response tiny and fast
+    select: { id: true },
   });
 }
 

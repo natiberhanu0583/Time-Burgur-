@@ -56,7 +56,12 @@ export function CafeProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const isFetchingRef = React.useRef(false);
+
   const fetchAll = async (isInitial = false) => {
+    if (isFetchingRef.current) return; // Skip if already fetching
+    isFetchingRef.current = true;
+    
     if (isInitial) setLoading(true);
     try {
       const menu = await getMenuItems(userRole);
@@ -101,14 +106,15 @@ export function CafeProvider({ children }: { children: ReactNode }) {
       console.error('fetchAll error:', err);
     } finally {
       if (isInitial) setLoading(false);
+      isFetchingRef.current = false;
     }
   };
 
   useEffect(() => {
     fetchAll(true);
-    const interval = setInterval(() => fetchAll(false), 1500); 
+    const interval = setInterval(() => fetchAll(false), 3000); 
     return () => clearInterval(interval);
-  }, [userRole]); // Refetch if role changes
+  }, [userRole]); 
 
   const refetch = async () => {
     await fetchAll(false);
@@ -153,10 +159,10 @@ export function CafeProvider({ children }: { children: ReactNode }) {
         total: getCartTotal(),
       });
       clearCart();
-      await refetch();
-      // CartDisplay handles the sound for the person placing it
+      // Refetch in background without blocking the UI
+      fetchAll(false); 
     } catch {
-      toast({ variant: 'destructive', title: 'Failed to place order' });
+      throw new Error('Failed to place order');
     }
   };
 

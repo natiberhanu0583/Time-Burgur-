@@ -41,21 +41,26 @@ export default function CartDisplay() {
       toast({ variant: 'destructive', title: 'Please fill in your name and table number' });
       return;
     }
+    const orderData = { customerName, tableNumber, notes };
     setIsPlacing(true);
-
-    try {
-      await placeOrder(customerName, tableNumber, notes);
-      playNotificationSound('order');
-      setCustomerName('');
-      setTableNumber('');
-      setNotes('');
-      await refetch();
-      toast({ title: 'Order sent!', description: 'Kitchen notified with sound.' });
-    } catch {
-      toast({ variant: 'destructive', title: 'Failed to send order' });
-    } finally {
-      setIsPlacing(false);
-    }
+    
+    // 1. Clear UI immediately (Optimistic)
+    setCustomerName('');
+    setTableNumber('');
+    setNotes('');
+    
+    // 2. Fire and handle response
+    placeOrder(orderData.customerName, orderData.tableNumber, orderData.notes)
+      .then(() => {
+        playNotificationSound('order');
+        toast({ title: 'Order sent!', description: 'Kitchen notified with sound.' });
+      })
+      .catch(() => {
+        toast({ variant: 'destructive', title: 'Failed to send order' });
+      })
+      .finally(() => {
+        setIsPlacing(false);
+      });
   };
 
   if (cart.length === 0) {
