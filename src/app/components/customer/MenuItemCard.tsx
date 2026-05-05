@@ -43,18 +43,18 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
       </CardHeader>
-      <CardContent className="p-6 flex-grow space-y-3">
-        <CardTitle className="font-headline text-2xl group-hover:text-primary transition-colors">{item.name}</CardTitle>
-        <p className="text-sm text-muted-foreground font-light leading-relaxed">{item.description}</p>
+      <CardContent className="p-3 md:p-6 flex-grow space-y-1 md:space-y-3">
+        <CardTitle className="font-headline text-base md:text-2xl group-hover:text-primary transition-colors line-clamp-1">{item.name}</CardTitle>
+        <p className="text-xs md:text-sm text-muted-foreground font-light leading-relaxed line-clamp-2 md:line-clamp-none">{item.description}</p>
       </CardContent>
-      <CardFooter className="p-6 pt-0 flex justify-between items-center border-t border-primary/5 mt-auto bg-primary/5">
-        <p className="text-xl font-black text-primary tracking-tight">{item.price.toFixed(0)} <span className="text-xs font-normal text-muted-foreground uppercase tracking-widest">ETB</span></p>
+      <CardFooter className="p-3 md:p-6 pt-0 flex justify-between items-center border-t border-primary/5 mt-auto bg-primary/5">
+        <p className="text-sm md:text-xl font-black text-primary tracking-tight">{item.price.toFixed(0)} <span className="text-xs font-normal text-muted-foreground uppercase tracking-widest hidden md:inline">ETB</span></p>
         <Button 
           onClick={() => addToCart(item.id)} 
-          className="rounded-full btn-gradient px-6 py-5 text-white font-bold"
+          className="rounded-full btn-gradient px-3 py-2 md:px-6 md:py-5 text-white font-bold h-8 md:h-auto text-xs md:text-sm"
         >
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add
+          <PlusCircle className="mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
+          <span className="md:inline">Add</span>
         </Button>
       </CardFooter>
     </Card>
