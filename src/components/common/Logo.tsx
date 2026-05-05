@@ -38,14 +38,14 @@ export default function Logo() {
             />
           </g>
 
-          {/* Subtitle - Burgur & Pizza */}
+          {/* Subtitle - Burgur & Pizza — starts right of circle edge (~x=185) */}
           <text
-            x="345"
+            x="215"
             y="150"
-            textAnchor="end"
+            textAnchor="start"
             className="font-mono font-bold text-xl fill-[#2fb344]"
           >
-            Burgur & Pizza
+            Burgur &amp; Pizza
           </text>
         </svg>
       </div>

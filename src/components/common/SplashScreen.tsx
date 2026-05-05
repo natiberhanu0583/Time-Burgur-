@@ -109,9 +109,9 @@ export default function SplashScreen() {
             <g transform="translate(138, 85)">
               <path d="M 0,0 L -40,-45 M 0,0 L 40,-40" fill="none" stroke="#2fb344" strokeWidth="4" strokeLinecap="round" />
             </g>
-            {/* Subtitle */}
-            <text x="345" y="150" textAnchor="end" className="font-mono font-bold text-xl fill-[#2fb344]">
-              Burgur & Pizza
+            {/* Subtitle — starts right of circle edge (~x=185) */}
+            <text x="215" y="150" textAnchor="start" className="font-mono font-bold text-xl fill-[#2fb344]">
+              Burgur &amp; Pizza
             </text>
           </svg>
         </div>
