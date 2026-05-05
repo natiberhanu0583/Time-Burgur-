@@ -8,6 +8,8 @@ import CartDisplay from './components/customer/CartDisplay';
 import { ShoppingCart, UtensilsCrossed, Coffee, IceCream } from 'lucide-react';
 import OrderCart from './components/customer/OrderCart';
 import { Badge } from '@/components/ui/badge';
+import LiveClock from '@/components/common/LiveClock';
+import AnalogClock from '@/components/common/AnalogClock';
 
 const CATEGORIES = [
   { value: 'Food',    label: 'Food',     icon: UtensilsCrossed },
@@ -34,18 +36,33 @@ export default function CustomerPage() {
         {/* ── HERO: compact on mobile, full on desktop ── */}
         <div className="relative">
           {/* Desktop hero */}
-          <div className="hidden md:block space-y-3">
+          <div className="hidden md:block space-y-4 relative">
+            <div className="absolute top-1/2 left-3/4 -translate-y-1/2 w-96 h-96 bg-emerald-600/5 rounded-full blur-[100px] -z-10 animate-pulse" />
+            
             <Badge className="bg-emerald-600/10 text-emerald-700 border-emerald-600/20 font-headline italic text-xs py-0.5">
               Established 2022 • Timeless Taste
             </Badge>
-            <h1 className="font-serif text-7xl md:text-8xl font-black tracking-tight leading-none">
-              T<span className="text-emerald-600">I</span>ME
-            </h1>
-            <p className="text-emerald-500 font-mono font-bold uppercase tracking-[0.5em] text-xl">
-              Burgur &amp; Pizza
-            </p>
-            <p className="text-base text-muted-foreground max-w-2xl font-serif leading-relaxed italic border-l-4 border-emerald-600/40 pl-4 py-1">
-              "Savor the moment with every bite."
+            
+            <div className="flex items-center gap-12">
+              <div className="shrink-0">
+                <h1 className="font-serif text-7xl md:text-9xl font-black tracking-tighter leading-none">
+                  T<span className="text-emerald-600">I</span>ME
+                </h1>
+                <p className="text-emerald-500 font-mono font-bold uppercase tracking-[0.5em] text-xl">
+                  Burgur &amp; Pizza
+                </p>
+              </div>
+              
+              <div className="flex flex-col items-center gap-4 animate-in fade-in slide-in-from-right-10 duration-1000">
+                <AnalogClock />
+                <div className="scale-110">
+                  <LiveClock />
+                </div>
+              </div>
+            </div>
+
+            <p className="text-lg text-muted-foreground max-w-xl font-serif leading-relaxed italic border-l-4 border-emerald-600/40 pl-6 py-2 mt-4">
+              "Savor the moment with every bite. Where every second counts."
             </p>
           </div>
 
@@ -59,9 +76,10 @@ export default function CustomerPage() {
                 Burgur &amp; Pizza
               </p>
             </div>
-            <Badge className="bg-emerald-600/10 text-emerald-700 border-emerald-600/20 text-[10px] py-0.5 px-2">
-              🕐 Open Now
-            </Badge>
+            <div className="flex items-center gap-3 scale-75 origin-right">
+              <AnalogClock />
+              <LiveClock />
+            </div>
           </div>
         </div>
 

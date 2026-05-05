@@ -7,6 +7,7 @@ import Logo from './Logo';
 import { cn } from '@/lib/utils';
 import OrderCart from '@/app/components/customer/OrderCart';
 import { ThemeToggle } from './ThemeToggle';
+import LiveClock from './LiveClock';
 
 const navLinks = [
   { href: '/', label: 'Customer' },
@@ -45,6 +46,9 @@ export default function Header() {
           })}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-6">
+          <div className="hidden lg:block">
+            <LiveClock />
+          </div>
           <ThemeToggle />
           {pathname === '/' && <OrderCart />}
         </div>
